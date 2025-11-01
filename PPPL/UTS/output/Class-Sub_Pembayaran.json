@@ -1,0 +1,104 @@
+{
+  "classes": [
+    {
+      "name": "Pesanan",
+      "attributes": [
+        {
+          "name": "idPesanan",
+          "type": "String"
+        },
+        {
+          "name": "tanggalPesanan",
+          "type": "Date"
+        },
+        {
+          "name": "status",
+          "type": "String"
+        },
+        {
+          "name": "totalBayar",
+          "type": "Decimal"
+        }
+      ],
+      "methods": [
+        {
+          "name": "buatPesanan",
+          "parameters": [],
+          "returnType": "void"
+        },
+        {
+          "name": "batalkanPesanan",
+          "parameters": [],
+          "returnType": "void"
+        },
+        {
+          "name": "prosesPembayaran",
+          "parameters": [],
+          "returnType": "Boolean"
+        }
+      ]
+    },
+    {
+      "name": "DetailPesanan",
+      "attributes": [
+        {
+          "name": "idDetail",
+          "type": "String"
+        },
+        {
+          "name": "jumlahTiket",
+          "type": "Integer"
+        },
+        {
+          "name": "hargaSatuan",
+          "type": "Decimal"
+        }
+      ],
+      "methods": [
+        {
+          "name": "hitungSubTotal",
+          "parameters": [],
+          "returnType": "Decimal"
+        }
+      ]
+    },
+    {
+      "name": "Pembayaran",
+      "attributes": [
+        {
+          "name": "idPembayaran",
+          "type": "String"
+        },
+        {
+          "name": "metode",
+          "type": "String"
+        },
+        {
+          "name": "jumlah",
+          "type": "Decimal"
+        },
+        {
+          "name": "statusPembayaran",
+          "type": "String"
+        }
+      ],
+      "methods": [
+        {
+          "name": "verifikasi",
+          "parameters": [],
+          "returnType": "Boolean"
+        },
+        {
+          "name": "kirimBukti",
+          "parameters": [],
+          "returnType": "void"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "states": [],
+  "transitions": [],
+  "initialState": null,
+  "project": "Class-Sub_Pembayaran"
+}

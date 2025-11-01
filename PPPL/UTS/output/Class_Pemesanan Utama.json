@@ -1,0 +1,219 @@
+{
+  "classes": [
+    {
+      "name": "Konser",
+      "attributes": [
+        {
+          "name": "idKonser",
+          "type": "String"
+        },
+        {
+          "name": "namaKonser",
+          "type": "String"
+        },
+        {
+          "name": "lokasi",
+          "type": "String"
+        },
+        {
+          "name": "tanggalMulai",
+          "type": "Date"
+        },
+        {
+          "name": "tanggalSelesai",
+          "type": "Date"
+        }
+      ],
+      "methods": [
+        {
+          "name": "lihatDetail",
+          "parameters": [],
+          "returnType": "String"
+        }
+      ]
+    },
+    {
+      "name": "SesiTayang",
+      "attributes": [
+        {
+          "name": "idSesi",
+          "type": "String"
+        },
+        {
+          "name": "tanggal",
+          "type": "Date"
+        },
+        {
+          "name": "waktuMulai",
+          "type": "Time"
+        },
+        {
+          "name": "waktuSelesai",
+          "type": "Time"
+        },
+        {
+          "name": "kuotaTotal",
+          "type": "Integer"
+        },
+        {
+          "name": "kuotaTersedia",
+          "type": "Integer"
+        }
+      ],
+      "methods": [
+        {
+          "name": "periksaKuota",
+          "parameters": [],
+          "returnType": "Boolean"
+        },
+        {
+          "name": "kurangiKuota",
+          "parameters": [
+            {
+              "name": "jumlah",
+              "type": "Integer"
+            }
+          ],
+          "returnType": "void"
+        }
+      ]
+    },
+    {
+      "name": "GuestStar",
+      "attributes": [
+        {
+          "name": "idGuest",
+          "type": "String"
+        },
+        {
+          "name": "namaGuest",
+          "type": "String"
+        },
+        {
+          "name": "genre",
+          "type": "String"
+        }
+      ],
+      "methods": []
+    },
+    {
+      "name": "Coustumer",
+      "attributes": [
+        {
+          "name": "idCostumer",
+          "type": "String"
+        },
+        {
+          "name": "nama",
+          "type": "String"
+        },
+        {
+          "name": "email",
+          "type": "String"
+        },
+        {
+          "name": "password",
+          "type": "String"
+        },
+        {
+          "name": "nomorTelepon",
+          "type": "String"
+        }
+      ],
+      "methods": [
+        {
+          "name": "login",
+          "parameters": [],
+          "returnType": "Boolean"
+        },
+        {
+          "name": "buatPesanan",
+          "parameters": [],
+          "returnType": "Pesanan"
+        }
+      ]
+    },
+    {
+      "name": "Pesanan",
+      "attributes": [
+        {
+          "name": "idPesanan",
+          "type": "String"
+        },
+        {
+          "name": "tanggalPesanan",
+          "type": "Date"
+        },
+        {
+          "name": "status",
+          "type": "String"
+        },
+        {
+          "name": "totalBayar",
+          "type": "Decimal"
+        }
+      ],
+      "methods": [
+        {
+          "name": "prosesPembayaran",
+          "parameters": [],
+          "returnType": "Boolean"
+        },
+        {
+          "name": "batalkan",
+          "parameters": [],
+          "returnType": "void"
+        }
+      ]
+    },
+    {
+      "name": "DetailPesanan",
+      "attributes": [
+        {
+          "name": "kuantitas",
+          "type": "Integer"
+        },
+        {
+          "name": "hargaSatuan",
+          "type": "Decimal"
+        }
+      ],
+      "methods": [
+        {
+          "name": "hitungSubTotal",
+          "parameters": [],
+          "returnType": "Decimal"
+        }
+      ]
+    },
+    {
+      "name": "Tiket",
+      "attributes": [
+        {
+          "name": "idTiket",
+          "type": "String"
+        },
+        {
+          "name": "tipe",
+          "type": "String"
+        },
+        {
+          "name": "hargaAsli",
+          "type": "Decimal"
+        }
+      ],
+      "methods": [
+        {
+          "name": "hitungHargaFinal",
+          "parameters": [],
+          "returnType": "Decimal"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "states": [],
+  "transitions": [],
+  "initialState": null,
+  "project": "Class_Pemesanan Utama"
+}

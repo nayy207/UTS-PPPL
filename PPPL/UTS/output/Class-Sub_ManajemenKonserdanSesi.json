@@ -1,0 +1,111 @@
+{
+  "classes": [
+    {
+      "name": "Konser",
+      "attributes": [
+        {
+          "name": "idKonser",
+          "type": "String"
+        },
+        {
+          "name": "namaKonser",
+          "type": "String"
+        },
+        {
+          "name": "artisUtama",
+          "type": "String"
+        },
+        {
+          "name": "lokasi",
+          "type": "String"
+        },
+        {
+          "name": "tanggalMulai",
+          "type": "Date"
+        },
+        {
+          "name": "tanggalSelesai",
+          "type": "Date"
+        }
+      ],
+      "methods": [
+        {
+          "name": "lihatDetail",
+          "parameters": [],
+          "returnType": "String"
+        }
+      ]
+    },
+    {
+      "name": "SesiTayang",
+      "attributes": [
+        {
+          "name": "idSesi",
+          "type": "String"
+        },
+        {
+          "name": "tanggal",
+          "type": "Date"
+        },
+        {
+          "name": "waktuMulai",
+          "type": "Time"
+        },
+        {
+          "name": "kuotaTotal",
+          "type": "Integer"
+        },
+        {
+          "name": "kuotaTersedia",
+          "type": "Integer"
+        }
+      ],
+      "methods": [
+        {
+          "name": "periksaKuota",
+          "parameters": [],
+          "returnType": "Boolean"
+        },
+        {
+          "name": "kurangiKuota",
+          "parameters": [
+            {
+              "name": "jumlah",
+              "type": "Integer"
+            }
+          ],
+          "returnType": "void"
+        }
+      ]
+    },
+    {
+      "name": "GuestStar",
+      "attributes": [
+        {
+          "name": "idGuest",
+          "type": "String"
+        },
+        {
+          "name": "nama",
+          "type": "String"
+        },
+        {
+          "name": "genre",
+          "type": "String"
+        }
+      ],
+      "methods": [
+        {
+          "name": "tampil",
+          "parameters": [],
+          "returnType": "void"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "states": [],
+  "transitions": [],
+  "initialState": null,
+  "project": "Class-Sub_ManajemenKonserdanSesi"
+}

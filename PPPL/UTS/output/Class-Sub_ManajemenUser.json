@@ -1,0 +1,108 @@
+{
+  "classes": [
+    {
+      "name": "Pelanggan",
+      "attributes": [
+        {
+          "name": "idPelanggan",
+          "type": "String"
+        },
+        {
+          "name": "nama",
+          "type": "String"
+        },
+        {
+          "name": "email",
+          "type": "String"
+        },
+        {
+          "name": "password",
+          "type": "String"
+        },
+        {
+          "name": "nomorTelepon",
+          "type": "String"
+        }
+      ],
+      "methods": [
+        {
+          "name": "registrasi",
+          "parameters": [],
+          "returnType": "Boolean"
+        },
+        {
+          "name": "login",
+          "parameters": [
+            {
+              "name": "email",
+              "type": "String"
+            },
+            {
+              "name": "password",
+              "type": "String"
+            }
+          ],
+          "returnType": "Boolean"
+        },
+        {
+          "name": "logout",
+          "parameters": [],
+          "returnType": "void"
+        }
+      ]
+    },
+    {
+      "name": "Akun",
+      "attributes": [
+        {
+          "name": "username",
+          "type": "String"
+        },
+        {
+          "name": "passwordHash",
+          "type": "String"
+        },
+        {
+          "name": "status",
+          "type": "String"
+        }
+      ],
+      "methods": [
+        {
+          "name": "ubahPassword",
+          "parameters": [],
+          "returnType": "void"
+        }
+      ]
+    },
+    {
+      "name": "RiwayatPembelian",
+      "attributes": [
+        {
+          "name": "idRiwayat",
+          "type": "String"
+        },
+        {
+          "name": "tanggal",
+          "type": "Date"
+        },
+        {
+          "name": "totalTransaksi",
+          "type": "Decimal"
+        }
+      ],
+      "methods": [
+        {
+          "name": "tampilkanRiwayat",
+          "parameters": [],
+          "returnType": "void"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "states": [],
+  "transitions": [],
+  "initialState": null,
+  "project": "Class-Sub_ManajemenUser"
+}

@@ -1,0 +1,92 @@
+{
+  "classes": [],
+  "enums": [],
+  "states": [
+    "Dashboard",
+    "Dibatalkan",
+    "KonfirmasiPesanan",
+    "MenungguPembayaran",
+    "PembayaranBerhasil",
+    "PesananDibuat",
+    "PesananDiverifikasi",
+    "PilihSesi",
+    "PilihTipeTiket",
+    "TentukanJumlah",
+    "TiketDiterbitkan",
+    "TinjauPesanan"
+  ],
+  "transitions": [
+    {
+      "source": "[*]",
+      "target": "Dashboard",
+      "event": null
+    },
+    {
+      "source": "Dashboard",
+      "target": "PilihSesi",
+      "event": null
+    },
+    {
+      "source": "PilihSesi",
+      "target": "PilihTipeTiket",
+      "event": "memilih tipe tiket (Reguler / VIP)"
+    },
+    {
+      "source": "PilihTipeTiket",
+      "target": "TentukanJumlah",
+      "event": "input jumlah tiket"
+    },
+    {
+      "source": "TentukanJumlah",
+      "target": "TinjauPesanan",
+      "event": "meninjau detail pesanan"
+    },
+    {
+      "source": "TinjauPesanan",
+      "target": "KonfirmasiPesanan",
+      "event": "klik \"Pesan Sekarang\""
+    },
+    {
+      "source": "KonfirmasiPesanan",
+      "target": "PesananDibuat",
+      "event": "data pesanan tersimpan"
+    },
+    {
+      "source": "PesananDibuat",
+      "target": "MenungguPembayaran",
+      "event": "sistem menunggu pembayaran"
+    },
+    {
+      "source": "MenungguPembayaran",
+      "target": "Dibatalkan",
+      "event": "user batalkan / waktu habis"
+    },
+    {
+      "source": "MenungguPembayaran",
+      "target": "PembayaranBerhasil",
+      "event": "user membayar"
+    },
+    {
+      "source": "PembayaranBerhasil",
+      "target": "PesananDiverifikasi",
+      "event": "sistem validasi transaksi"
+    },
+    {
+      "source": "PesananDiverifikasi",
+      "target": "TiketDiterbitkan",
+      "event": "e-ticket dikirim via email"
+    },
+    {
+      "source": "TiketDiterbitkan",
+      "target": "[*]",
+      "event": null
+    },
+    {
+      "source": "Dibatalkan",
+      "target": "[*]",
+      "event": null
+    }
+  ],
+  "initialState": "[*]",
+  "project": "State_pemesanan"
+}

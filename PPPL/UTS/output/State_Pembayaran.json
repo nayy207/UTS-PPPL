@@ -1,0 +1,62 @@
+{
+  "classes": [],
+  "enums": [],
+  "states": [
+    "BelumBayar",
+    "Diverifikasi",
+    "MengirimBukti",
+    "PembayaranBerhasil",
+    "PembayaranGagal",
+    "PilihMetodePembayaran",
+    "TiketAktif"
+  ],
+  "transitions": [
+    {
+      "source": "[*]",
+      "target": "BelumBayar",
+      "event": null
+    },
+    {
+      "source": "BelumBayar",
+      "target": "PilihMetodePembayaran",
+      "event": "Pilih e-wallet / transfer bank"
+    },
+    {
+      "source": "PilihMetodePembayaran",
+      "target": "MengirimBukti",
+      "event": "Upload bukti / konfirmasi pembayaran"
+    },
+    {
+      "source": "MengirimBukti",
+      "target": "Diverifikasi",
+      "event": "Sistem memeriksa transaksi"
+    },
+    {
+      "source": "Diverifikasi",
+      "target": "PembayaranBerhasil",
+      "event": "Validasi sukses"
+    },
+    {
+      "source": "Diverifikasi",
+      "target": "PembayaranGagal",
+      "event": "Bukti tidak valid / saldo kurang"
+    },
+    {
+      "source": "PembayaranGagal",
+      "target": "MengirimBukti",
+      "event": "Kirim ulang bukti"
+    },
+    {
+      "source": "PembayaranBerhasil",
+      "target": "TiketAktif",
+      "event": "Sistem menerbitkan tiket"
+    },
+    {
+      "source": "TiketAktif",
+      "target": "[*]",
+      "event": null
+    }
+  ],
+  "initialState": "[*]",
+  "project": "State_Pembayaran"
+}

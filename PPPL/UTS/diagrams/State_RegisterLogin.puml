@@ -1,0 +1,62 @@
+@startuml
+title Registrasi & Login Statechart
+
+[*] --> BelumTerdaftar
+
+BelumTerdaftar --> MengisiFormulir : klik "Daftar"
+MengisiFormulir --> ValidasiData : kirim data registrasi
+ValidasiData --> RegistrasiGagal : data tidak valid / email sudah terdaftar
+ValidasiData --> Terdaftar : data valid
+RegistrasiGagal --> MengisiFormulir : perbaiki input
+
+Terdaftar --> BelumLogin : akun dibuat
+BelumLogin --> LoginBerhasil : input benar
+BelumLogin --> LoginGagal : email/password salah
+LoginGagal --> BelumLogin : ulangi login
+LoginBerhasil --> MasukDashboard : akses halaman utama
+MasukDashboard --> [*]
+
+note right of BelumTerdaftar
+  Pengguna belum memiliki
+  akun di sistem
+end note
+
+note right of MengisiFormulir
+  Pengguna sedang
+  menginput data
+end note
+
+note right of ValidasiData
+  Sistem memeriksa data
+  yang dikirimkan
+end note
+
+note right of RegistrasiGagal
+  Pendaftaran ditolak,
+  perlu perbaikan input
+end note
+
+note right of Terdaftar
+  Akun berhasil dibuat
+end note
+
+note right of BelumLogin
+  Akun sudah ada,
+  pengguna belum masuk
+end note
+
+note right of LoginGagal
+  Kombinasi email/password
+  yang dimasukkan salah
+end note
+
+note right of LoginBerhasil
+  Kredensial diterima
+end note
+
+note right of MasukDashboard
+  Pengguna aktif
+  mengakses sistem
+end note
+
+@enduml

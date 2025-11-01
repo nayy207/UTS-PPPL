@@ -1,0 +1,79 @@
+@startuml
+title Pemesanan Tiket Statechart
+
+[*] --> Dashboard
+
+Dashboard --> PilihSesi 
+PilihSesi --> PilihTipeTiket : memilih tipe tiket (Reguler / VIP)
+PilihTipeTiket --> TentukanJumlah : input jumlah tiket
+TentukanJumlah --> TinjauPesanan : meninjau detail pesanan
+TinjauPesanan --> KonfirmasiPesanan : klik "Pesan Sekarang"
+
+KonfirmasiPesanan --> PesananDibuat : data pesanan tersimpan
+PesananDibuat --> MenungguPembayaran : sistem menunggu pembayaran
+MenungguPembayaran --> Dibatalkan : user batalkan / waktu habis
+MenungguPembayaran --> PembayaranBerhasil : user membayar
+
+PembayaranBerhasil --> PesananDiverifikasi : sistem validasi transaksi
+PesananDiverifikasi --> TiketDiterbitkan : e-ticket dikirim via email
+TiketDiterbitkan --> [*]
+
+Dibatalkan --> [*]
+
+
+note right of PilihSesi
+  Memilih sesi atau
+  jadwal pertunjukan
+end note
+
+note right of PilihTipeTiket
+  Memilih jenis tiket
+  yang diinginkan
+end note
+
+note right of TentukanJumlah
+  Mengatur kuantitas
+  tiket yang dipesan
+end note
+
+note right of TinjauPesanan
+  Melihat ringkasan
+  sebelum konfirmasi
+end note
+
+note right of KonfirmasiPesanan
+  Pesanan siap dikirim
+  untuk dibuat
+end note
+
+note right of PesananDibuat
+  Pesanan sudah terdaftar
+  di sistem
+end note
+
+note right of MenungguPembayaran
+  Menunggu pelunasan
+  oleh pengguna
+end note
+
+note right of PembayaranBerhasil
+  Pembayaran sudah
+  diverifikasi
+end note
+
+note right of PesananDiverifikasi
+  Verifikasi akhir
+  pesanan oleh sistem
+end note
+
+note right of TiketDiterbitkan
+  E-ticket sudah dibuat
+  dan dikirimkan
+end note
+
+note right of Dibatalkan
+  Pesanan tidak dilanjutkan
+  atau dibatalkan
+end note
+
+@enduml

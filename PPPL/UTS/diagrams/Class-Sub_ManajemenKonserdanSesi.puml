@@ -1,0 +1,38 @@
+@startuml
+title Class Diagram - Subsystem Manajemen Konser & Sesi
+
+class Konser {
+    - idKonser : String
+    - namaKonser : String
+    - artisUtama : String
+    - lokasi : String
+    - tanggalMulai : Date
+    - tanggalSelesai : Date
+    --
+    + lihatDetail() : String
+}
+
+class SesiTayang {
+    - idSesi : String
+    - tanggal : Date
+    - waktuMulai : Time
+    - kuotaTotal : Integer
+    - kuotaTersedia : Integer
+    --
+    + periksaKuota() : Boolean
+    + kurangiKuota(jumlah : Integer) : void
+}
+
+class GuestStar {
+    - idGuest : String
+    - nama : String
+    - genre : String
+    --
+    + tampil() : void
+}
+
+' Hubungan antar kelas dalam subsystem
+Konser "1" *-- "1..*" SesiTayang : memiliki >
+SesiTayang "1" o-- "3" GuestStar : menampilkan >
+
+@enduml

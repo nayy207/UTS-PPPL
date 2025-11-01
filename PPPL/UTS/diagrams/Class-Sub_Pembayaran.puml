@@ -1,0 +1,37 @@
+@startuml
+title Class Diagram - Subsystem Pemesanan & Pembayaran
+
+class Pesanan {
+    - idPesanan : String
+    - tanggalPesanan : Date
+    - status : String
+    - totalBayar : Decimal
+    --
+    + buatPesanan() : void
+    + batalkanPesanan() : void
+    + prosesPembayaran() : Boolean
+}
+
+class DetailPesanan {
+    - idDetail : String
+    - jumlahTiket : Integer
+    - hargaSatuan : Decimal
+    --
+    + hitungSubTotal() : Decimal
+}
+
+class Pembayaran {
+    - idPembayaran : String
+    - metode : String
+    - jumlah : Decimal
+    - statusPembayaran : String
+    --
+    + verifikasi() : Boolean
+    + kirimBukti() : void
+}
+
+' Hubungan antar kelas
+Pesanan "1" *-- "1..*" DetailPesanan : terdiri dari >
+Pesanan "1" -- "1" Pembayaran : memiliki >
+
+@enduml

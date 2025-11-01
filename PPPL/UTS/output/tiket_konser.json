@@ -1,0 +1,181 @@
+{
+  "classes": [
+    {
+      "name": "Konser",
+      "attributes": [
+        {
+          "name": "idKonser",
+          "type": "String"
+        },
+        {
+          "name": "namaKonser",
+          "type": "String"
+        },
+        {
+          "name": "artis",
+          "type": "String"
+        },
+        {
+          "name": "lokasi",
+          "type": "String"
+        }
+      ],
+      "methods": [
+        {
+          "name": "lihatDetail",
+          "parameters": [],
+          "returnType": "String"
+        }
+      ]
+    },
+    {
+      "name": "SesiTayang",
+      "attributes": [
+        {
+          "name": "idSesi",
+          "type": "String"
+        },
+        {
+          "name": "tanggal",
+          "type": "Date"
+        },
+        {
+          "name": "waktuMulai",
+          "type": "Time"
+        },
+        {
+          "name": "kuotaTotal",
+          "type": "Integer"
+        },
+        {
+          "name": "kuotaTersedia",
+          "type": "Integer"
+        }
+      ],
+      "methods": [
+        {
+          "name": "periksaKuota",
+          "parameters": [],
+          "returnType": "Boolean"
+        },
+        {
+          "name": "kurangiKuota",
+          "parameters": [],
+          "returnType": "void"
+        }
+      ]
+    },
+    {
+      "name": "Pelanggan",
+      "attributes": [
+        {
+          "name": "idPelanggan",
+          "type": "String"
+        },
+        {
+          "name": "nama",
+          "type": "String"
+        },
+        {
+          "name": "email",
+          "type": "String"
+        },
+        {
+          "name": "nomorTelepon",
+          "type": "String"
+        }
+      ],
+      "methods": [
+        {
+          "name": "login",
+          "parameters": [],
+          "returnType": "Boolean"
+        },
+        {
+          "name": "buatPesanan",
+          "parameters": [],
+          "returnType": "Pesanan"
+        }
+      ]
+    },
+    {
+      "name": "Pesanan",
+      "attributes": [
+        {
+          "name": "idPesanan",
+          "type": "String"
+        },
+        {
+          "name": "tanggalPesanan",
+          "type": "Date"
+        },
+        {
+          "name": "status",
+          "type": "String"
+        },
+        {
+          "name": "totalBayar",
+          "type": "Decimal"
+        }
+      ],
+      "methods": [
+        {
+          "name": "prosesPembayaran",
+          "parameters": [],
+          "returnType": "Boolean"
+        },
+        {
+          "name": "batalkan",
+          "parameters": [],
+          "returnType": "void"
+        }
+      ]
+    },
+    {
+      "name": "DetailPesanan",
+      "attributes": [
+        {
+          "name": "kuantitas",
+          "type": "Integer"
+        },
+        {
+          "name": "hargaSatuan",
+          "type": "Decimal"
+        }
+      ],
+      "methods": [
+        {
+          "name": "hitungSubTotal",
+          "parameters": [],
+          "returnType": "Decimal"
+        }
+      ]
+    },
+    {
+      "name": "Tiket",
+      "attributes": [
+        {
+          "name": "idTiket",
+          "type": "String"
+        },
+        {
+          "name": "zona",
+          "type": "String"
+        },
+        {
+          "name": "hargaAsli",
+          "type": "Decimal"
+        }
+      ],
+      "methods": [
+        {
+          "name": "hitungHargaFinal",
+          "parameters": [],
+          "returnType": "Decimal {abstract"
+        }
+      ]
+    }
+  ],
+  "enums": [],
+  "project": "tiket_konser"
+}

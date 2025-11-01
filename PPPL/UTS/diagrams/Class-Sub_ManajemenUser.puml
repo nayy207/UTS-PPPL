@@ -1,0 +1,36 @@
+@startuml
+title Class Diagram - Subsystem Manajemen Pengguna
+
+class Pelanggan {
+    - idPelanggan : String
+    - nama : String
+    - email : String
+    - password : String
+    - nomorTelepon : String
+    --
+    + registrasi() : Boolean
+    + login(email : String, password : String) : Boolean
+    + logout() : void
+}
+
+class Akun {
+    - username : String
+    - passwordHash : String
+    - status : String
+    --
+    + ubahPassword() : void
+}
+
+class RiwayatPembelian {
+    - idRiwayat : String
+    - tanggal : Date
+    - totalTransaksi : Decimal
+    --
+    + tampilkanRiwayat() : void
+}
+
+' Relasi antar kelas
+Pelanggan "1" -- "1" Akun : memiliki >
+Pelanggan "1" -- "0..*" RiwayatPembelian : mencatat >
+
+@enduml

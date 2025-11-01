@@ -1,0 +1,79 @@
+{
+  "classes": [],
+  "enums": [],
+  "states": [
+    "BelumLogin",
+    "BelumTerdaftar",
+    "LoginBerhasil",
+    "LoginGagal",
+    "MasukDashboard",
+    "MengisiFormulir",
+    "RegistrasiGagal",
+    "Terdaftar",
+    "ValidasiData"
+  ],
+  "transitions": [
+    {
+      "source": "[*]",
+      "target": "BelumTerdaftar",
+      "event": null
+    },
+    {
+      "source": "BelumTerdaftar",
+      "target": "MengisiFormulir",
+      "event": "klik \"Daftar\""
+    },
+    {
+      "source": "MengisiFormulir",
+      "target": "ValidasiData",
+      "event": "kirim data registrasi"
+    },
+    {
+      "source": "ValidasiData",
+      "target": "RegistrasiGagal",
+      "event": "data tidak valid / email sudah terdaftar"
+    },
+    {
+      "source": "ValidasiData",
+      "target": "Terdaftar",
+      "event": "data valid"
+    },
+    {
+      "source": "RegistrasiGagal",
+      "target": "MengisiFormulir",
+      "event": "perbaiki input"
+    },
+    {
+      "source": "Terdaftar",
+      "target": "BelumLogin",
+      "event": "akun dibuat"
+    },
+    {
+      "source": "BelumLogin",
+      "target": "LoginBerhasil",
+      "event": "input benar"
+    },
+    {
+      "source": "BelumLogin",
+      "target": "LoginGagal",
+      "event": "email/password salah"
+    },
+    {
+      "source": "LoginGagal",
+      "target": "BelumLogin",
+      "event": "ulangi login"
+    },
+    {
+      "source": "LoginBerhasil",
+      "target": "MasukDashboard",
+      "event": "akses halaman utama"
+    },
+    {
+      "source": "MasukDashboard",
+      "target": "[*]",
+      "event": null
+    }
+  ],
+  "initialState": "[*]",
+  "project": "State_RegisterLogin"
+}

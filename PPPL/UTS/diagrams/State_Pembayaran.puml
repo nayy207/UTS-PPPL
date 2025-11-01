@@ -1,0 +1,50 @@
+@startuml
+title Pembayaran Tiket Statechart
+
+[*] --> BelumBayar
+
+BelumBayar --> PilihMetodePembayaran : Pilih e-wallet / transfer bank
+PilihMetodePembayaran --> MengirimBukti : Upload bukti / konfirmasi pembayaran
+MengirimBukti --> Diverifikasi : Sistem memeriksa transaksi
+Diverifikasi --> PembayaranBerhasil : Validasi sukses
+Diverifikasi --> PembayaranGagal : Bukti tidak valid / saldo kurang
+PembayaranGagal --> MengirimBukti : Kirim ulang bukti
+PembayaranBerhasil --> TiketAktif : Sistem menerbitkan tiket
+TiketAktif --> [*]
+
+note right of BelumBayar
+  Menunggu inisiasi
+  Pembayaran oleh pengguna
+end note
+
+note right of PilihMetodePembayaran
+  Pengguna memilih
+  Cara pembayaran
+end note
+
+note right of MengirimBukti
+  Menunggu unggahan bukti
+  atau konfirmasi sistem
+end note
+
+note right of Diverifikasi
+  Sistem sedang memproses
+  validasi transaksi
+end note
+
+note right of PembayaranBerhasil
+  Validasi berhasil,
+  Siap diterbitkan
+end note
+
+note right of PembayaranGagal
+  Bukti tidak valid atau
+  Transaksi bermasalah
+end note
+
+note right of TiketAktif
+  Tiket telah diterbitkan
+  dan siap digunakan
+end note
+
+@enduml
